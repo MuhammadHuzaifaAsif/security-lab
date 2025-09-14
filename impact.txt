@@ -1,0 +1,7 @@
+Impact assessment:
+
+- Production risk: If a public-facing Apache 2.4.49 server (or 2.4.50 with incomplete fix) is exposed, attackers can perform path traversal to access files outside intended directories. If CGI is enabled, this may lead to remote code execution. This is HIGH / CRITICAL risk for confidentiality, integrity, and availability.
+
+- Lab risk: Apache not installed on this VM; no active exploit testing performed. Analysis is based on vendor/NVD advisory.
+
+- Affected assets (example): web servers running Apache 2.4.49, servers with CGI enabled, servers exposed to internet-facing networks.

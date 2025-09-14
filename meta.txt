@@ -1,0 +1,7 @@
+Plugin title: Apache HTTP Server Path Traversal / related advisory
+CVE ID: CVE-2021-41773
+Scanner severity: NVD base score 9.8 (Critical)
+Detected on (lab): Not detected — Apache not installed on lab VM by default
+Target IP (lab): 127.0.0.1 (local lab)
+Port/service: Apache HTTPD (not installed)
+Notes: Analysis uses NVD, Apache advisory, CISA/KEV. See references.

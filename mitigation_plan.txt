@@ -1,0 +1,25 @@
+Mitigation plan (preferred order):
+
+1) Patch/upgrade:
+   - Upgrade Apache to version 2.4.51 or later (fixes CVE-2021-41773 and CVE-2021-42013).
+   - On Debian/Ubuntu: apply vendor security updates or use backports as recommended by distro/vendor.
+
+2) Immediate hardening (if cannot patch instantly):
+   - Disable CGI/CGID modules if not needed:
+     sudo a2dismod cgid || true
+     sudo a2dismod cgi || true
+     sudo systemctl restart apache2
+   - Restrict access to sensitive directories (update site/conf files to deny access outside docroot).
+   - Apply firewall rules to block HTTP/HTTPS from untrusted networks:
+     sudo ufw deny 80/tcp
+     sudo ufw deny 443/tcp
+
+3) Monitoring and detection:
+   - Add SIEM rules to detect suspicious path traversal attempts (requests with ../ or unusual URL patterns).
+   - Increase logging verbosity for web access for a period and watch for anomalies.
+
+4) Verification:
+   - Re-scan with OpenVAS or other scanner after patching/hardening to confirm the finding is resolved.
+
+Notes:
+- Do not attempt exploits on production systems. Follow vendor/distro advisories for production upgrade instructions.
